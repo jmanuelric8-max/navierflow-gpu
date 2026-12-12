@@ -1,0 +1,246 @@
+:root {
+  --hud-bg: rgba(8, 11, 18, 0.74);
+  --hud-border: rgba(255, 255, 255, 0.12);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --warn: #f59e0b;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #020408;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.hidden { display: none !important; }
+
+#fluid-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* HUD Superior */
+.hud-top {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hud-card {
+  background: var(--hud-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--hud-border);
+  border-radius: 14px;
+  pointer-events: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+}
+
+.gpu-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 12px #22d3ee;
+}
+
+.brand h1 { font-size: 0.92rem; letter-spacing: 0.08em; }
+.brand p { font-size: 0.74rem; color: var(--text-muted); }
+
+.telemetry {
+  display: flex;
+  gap: 1.15rem;
+  padding: 0.6rem 1rem;
+}
+
+.metric { display: flex; flex-direction: column; }
+
+.metric span {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.metric strong {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+}
+
+/* Barra de pinceles */
+.brush-bar {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  padding: 0.35rem;
+  display: flex;
+  gap: 0.35rem;
+  z-index: 10;
+}
+
+.brush-btn {
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.48rem 0.85rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.brush-btn:hover { color: var(--text-main); }
+
+.brush-btn.active {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: var(--accent);
+}
+
+/* Panel de parámetros */
+.controls-panel {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  width: min(330px, calc(100vw - 2rem));
+  padding: 0.85rem 1rem;
+  z-index: 10;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+}
+
+.mini-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid var(--hud-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.panel-body {
+  margin-top: 0.85rem;
+  display: grid;
+  gap: 0.72rem;
+}
+
+.toggle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.ctrl-row {
+  display: grid;
+  gap: 0.32rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.ctrl-row span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ctrl-row strong {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.ctrl-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.hud-select, .hud-btn {
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border-radius: 9px;
+  border: 1px solid var(--hud-border);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-main);
+  padding: 0.46rem 0.6rem;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.hud-select option { background: #090d16; color: #f8fafc; }
+
+.hud-btn:hover { border-color: var(--accent); }
+
+.hud-btn.active {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--accent);
+}
+
+.hud-btn.wind-on {
+  border-color: var(--warn);
+  background: rgba(245, 158, 11, 0.2);
+  color: #fde68a;
+}
+
+.hud-btn.primary {
+  background: var(--accent);
+  color: #030712;
+  border-color: transparent;
+}
+
+.panel-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+}
+
+.error-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: #020408;
+  color: #fecdd3;
+  text-align: center;
+  z-index: 50;
+}
+
+@media (max-width: 700px) {
+  .brush-bar { top: 5.3rem; bottom: auto; }
+}

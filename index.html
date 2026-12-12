@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NavierFlow GPU — WebGL2 Fluid Solver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <canvas id="fluid-canvas" aria-label="Simulador de fluidos Navier-Stokes en WebGL2"></canvas>
+
+  <!-- HUD Superior -->
+  <header class="hud-top">
+    <div class="hud-card brand">
+      <span class="gpu-dot" aria-hidden="true"></span>
+      <div>
+        <h1>NAVIERFLOW GPU</h1>
+        <p>Navier-Stokes 2D · Obstáculos &amp; Sombreado 3D</p>
+      </div>
+    </div>
+
+    <div class="hud-card telemetry">
+      <div class="metric">
+        <span>Backend</span>
+        <strong id="stat-gpu">WebGL2</strong>
+      </div>
+      <div class="metric">
+        <span>Malla Física</span>
+        <strong id="stat-grid">—</strong>
+      </div>
+      <div class="metric">
+        <span>FPS</span>
+        <strong id="stat-fps">60</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de pinceles -->
+  <div class="hud-card brush-bar" role="group" aria-label="Modo de pincel">
+    <button type="button" class="brush-btn active" data-brush="fluid">Fluido</button>
+    <button type="button" class="brush-btn" data-brush="obstacle">Obstáculo</button>
+    <button type="button" class="brush-btn" data-brush="erase">Borrar pared</button>
+  </div>
+
+  <!-- Panel flotante de parámetros físicos -->
+  <aside class="hud-card controls-panel" aria-label="Parámetros físicos del fluido">
+    <div class="panel-head">
+      <strong>Parámetros GPU</strong>
+      <button id="btn-toggle-panel" class="mini-btn" type="button" title="Ocultar/Mostrar">−</button>
+    </div>
+
+    <div id="panel-body" class="panel-body">
+      <div class="toggle-grid">
+        <button id="btn-wind" class="hud-btn" type="button" aria-pressed="false">Túnel de Viento: OFF</button>
+        <button id="btn-shading" class="hud-btn active" type="button" aria-pressed="true">Sombreado 3D: ON</button>
+        <button id="btn-pause" class="hud-btn" type="button" aria-pressed="false">Pausar (Espacio)</button>
+        <button id="btn-capture" class="hud-btn" type="button">Guardar PNG</button>
+      </div>
+
+      <label class="ctrl-row">
+        <span>Paleta de tinta</span>
+        <select id="palette-select" class="hud-select">
+          <option value="cyber">Neón Cyber</option>
+          <option value="solar">Plasma Solar</option>
+          <option value="ocean">Bioluminiscente</option>
+        </select>
+      </label>
+
+      <label class="ctrl-row">
+        <span>Vorticidad (Turbulencia) <strong id="val-curl">30</strong></span>
+        <input id="range-curl" type="range" min="0" max="60" step="1" value="30" />
+      </label>
+
+      <label class="ctrl-row">
+        <span>Disipación de tinta <strong id="val-dissipation">0.8</strong></span>
+        <input id="range-dissipation" type="range" min="0.1" max="3.0" step="0.1" value="0.8" />
+      </label>
+
+      <label class="ctrl-row">
+        <span>Radio del pincel <strong id="val-radius">0.25</strong></span>
+        <input id="range-radius" type="range" min="0.08" max="0.6" step="0.02" value="0.25" />
+      </label>
+
+      <div class="panel-actions">
+        <button id="btn-splat" class="hud-btn primary" type="button">Explosión</button>
+        <button id="btn-clear" class="hud-btn" type="button">Limpiar tinta</button>
+        <button id="btn-clear-obs" class="hud-btn" type="button">Quitar muros</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="webgl-error" class="error-overlay hidden"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
